@@ -1,0 +1,18 @@
+size = int(input("Enter the size of the list: "))
+elements = []
+print("Enter the elements of the list:")
+for i in range(size):
+    element = int(input(f"Element {i + 1}: "))
+    elements.append(element)
+
+    is_consecutive = True
+
+for i in range(1, size):
+    if abs(elements[i] - elements[i - 1]) != 1:
+        is_consecutive = False
+        break
+
+if is_consecutive:
+    print("All consecutive elements having difference of 1.")
+else:
+    print("The difference between at least one pair no. is not 1.")
